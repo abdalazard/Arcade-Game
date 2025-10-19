@@ -5,7 +5,8 @@ import { InputControl } from '../Controls/InputControl.js';
 const HERO_SPEED = 300;
 const JUMP_FORCE = 400;
 const FAST_FALL_SPEED = 600;
-
+const DASH_SPEED = 600;
+const DOUBLE_TAP_TIME = 200
 export class Player {
     scene;
     sprite;
@@ -13,10 +14,16 @@ export class Player {
     textSprite;
     userNameText;
     isAttacking = false;
-    wasOnGround = false; // Nova flag
+    wasOnGround = false;
     defaultBodySize = { width: 32, height: 48 };
 
     controls;
+
+    jumpCount = 0;
+    MAX_JUMPS = 2;
+
+    lastDirectionTapTime = { left: 0, right: 0 };
+    isDashing = false;
 
     constructor(scene, heroData) {
         this.scene = scene;
@@ -34,7 +41,7 @@ export class Player {
     create(x, y) {
         this.sprite = this.scene.physics.add.sprite(x, y, 'hero_idle');
 
-        this.sprite.setBounce(0.2);
+        this.sprite.setBounce(0.1);
         this.sprite.setCollideWorldBounds(true);
         this.sprite.body.setSize(this.defaultBodySize.width, this.defaultBodySize.height);
 
@@ -86,7 +93,7 @@ export class Player {
         this.scene.anims.create({
             key: 'atack1',
             frames: this.scene.anims.generateFrameNumbers(attack1Data.key, { start: 0, end: attack1Data.endFrame }),
-            frameRate: 10,
+            frameRate: 8,
             repeat: 0
         });
 
@@ -113,6 +120,18 @@ export class Player {
         const velocityY = this.sprite.body.velocity.y;
         const movement = this.controls.getMovementState();
 
+        if (isTouchingDown) {
+            this.jumpCount = 0;
+            this.sprite.body.checkCollision.down = true;
+        }
+
+        // --- Atualização do Texto ---
+        this.textSprite.x = this.sprite.x;
+        this.userNameText.x = this.sprite.x;
+
+        this.textSprite.y = this.sprite.y - (this.sprite.displayHeight / 2) - 10;
+        this.userNameText.y = this.sprite.y - (this.sprite.displayHeight / 2) + 55;
+
         // --- Durante o ataque ---
         if (this.isAttacking) {
             // this.sprite.setVelocityX(0);
@@ -124,6 +143,14 @@ export class Player {
             }
 
             return;
+        }
+
+        if (movement.down && isTouchingDown) {
+            this.sprite.body.checkCollision.down = false;
+
+            this.scene.time.delayedCall(150, () => {
+                this.sprite.body.checkCollision.down = true;
+            }, [], this);
         }
 
         // Reativa gravidade após o ataque (se estava desligada)
@@ -146,6 +173,18 @@ export class Player {
             return;
         }
 
+        // -----------------------------------------------------------------
+        // --- 4. Salto Duplo ---
+        // -----------------------------------------------------------------
+        const canDoubleJump = !isTouchingDown && this.jumpCount > 0 && this.jumpCount < this.MAX_JUMPS;
+
+        // A lógica de input 'JustDown' deve estar no InputControl para modularização
+        if (this.controls.checkJumpJustDown && this.controls.checkJumpJustDown() && (isTouchingDown || canDoubleJump)) {
+
+            this.sprite.setVelocityY(-JUMP_FORCE);
+            this.jumpCount++;
+        }
+
         // --- Movimento ---
         if (movement.left) {
             this.sprite.setVelocityX(-HERO_SPEED);
@@ -165,6 +204,17 @@ export class Player {
 
         if (movement.down && !isTouchingDown && velocityY >= 0) {
             this.sprite.setVelocityY(FAST_FALL_SPEED);
+        }
+
+        if (movement.down && isTouchingDown) {
+            this.sprite.body.checkCollision.down = false;
+
+            this.scene.time.delayedCall(150, () => {
+                this.sprite.body.checkCollision.down = true;
+            }, [], this);
+
+            // Previne a queda rápida para evitar conflito com o 'drop-through'
+            return;
         }
 
         // --- Animações ---
@@ -194,12 +244,5 @@ export class Player {
                 this.sprite.anims.play('turn', true);
             }
         }
-
-        // --- Atualização do Texto ---
-        this.textSprite.x = this.sprite.x;
-        this.userNameText.x = this.sprite.x;
-
-        this.textSprite.y = this.sprite.y - (this.sprite.displayHeight / 2) - 10;
-        this.userNameText.y = this.sprite.y - (this.sprite.displayHeight / 2) + 55;
     }
 }

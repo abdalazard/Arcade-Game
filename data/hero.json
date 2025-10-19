@@ -19,7 +19,7 @@
         "attack1": {
             "key": "hero_atack1",
             "path": "/assets/sprites/char/hero_atack1_sheet.png",
-            "frameWidth": 60,
+            "frameWidth": 95,
             "frameHeight": 55,
             "endFrame": 3
         }
