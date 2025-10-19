@@ -16,7 +16,7 @@ export class MainHero {
 
     create(x, y) {
         // CRIA O SPRITE
-        this.sprite = this.scene.physics.add.sprite(x, y, 'heroSprite');
+        this.sprite = this.scene.physics.add.sprite(x, y, 'hero_idle');
         
         this.sprite.setBounce(0.2); 
         this.sprite.setCollideWorldBounds(true); 
@@ -31,21 +31,27 @@ export class MainHero {
     createAnimations() {
         // ANIMAÇÕES TEMPORÁRIAS (usando a spritesheet dude)
         this.scene.anims.create({ 
-            key: 'left', 
-            frames: this.scene.anims.generateFrameNumbers('heroSprite', { start: 0, end: 3 }), 
-            frameRate: 10, 
-            repeat: -1 
+             key: 'run', 
+            frames: this.scene.anims.generateFrameNumbers('hero_run', { start: 0, end: 4 }), 
+            frameRate: 10,
         });
         this.scene.anims.create({ 
             key: 'turn', 
-            frames: [ { key: 'heroSprite', frame: 4 } ], 
-            frameRate: 20 
+            frames: this.scene.anims.generateFrameNumbers('hero_idle', { start: 0, end: 5 }), 
+            frameRate: 6,
+            repeat: 0 
         });
         this.scene.anims.create({ 
-            key: 'right', 
-            frames: this.scene.anims.generateFrameNumbers('heroSprite', { start: 5, end: 8 }), 
-            frameRate: 10, 
-            repeat: -1 
+            key: 'jump', 
+            frames: this.scene.anims.generateFrameNumbers('hero_jump', { start: 0, end: 2 }), 
+            frameRate: 3,
+            repeat: 0 
+        });
+        this.scene.anims.create({ 
+            key: 'fall', 
+            frames: this.scene.anims.generateFrameNumbers('hero_fall', { start: 0, end: 3 }), 
+            frameRate: 3,
+            repeat: 0 
         });
         this.sprite.anims.play('turn');
     }
