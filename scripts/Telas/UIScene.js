@@ -6,7 +6,6 @@ export class UIScene extends Phaser.Scene {
     }
 
     create() {
-        // Obter os dados JSON
         const hudData = this.cache.json.get('hudData');
         const heroData = this.cache.json.get('heroData');
         
@@ -23,7 +22,7 @@ export class UIScene extends Phaser.Scene {
             backgroundColor: '#00000080',
             padding: { x: 5, y: 5 }
         });
-        // Posição (X=10, Y=10) refere-se ao canto superior da tela do jogo
+
         this.healthText = this.add.text(10, 40, `${labelVida} ${initialHealth}`, {
             fontSize: '16px',
             fill: '#FFF',
@@ -37,9 +36,6 @@ export class UIScene extends Phaser.Scene {
             backgroundColor: '#00000080',
             padding: { x: 5, y: 5 }
         });
-
-        // NOTA: Não é necessário usar setScrollFactor(0) aqui, 
-        // pois a câmera desta cena (UIScene) nunca se move.
 
         console.log('HUD criado na UIScene.');
     }
