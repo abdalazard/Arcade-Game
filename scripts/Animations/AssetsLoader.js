@@ -22,6 +22,11 @@ function loadHeroAssets(scene) {
         frameWidth: 32,
         frameHeight: 48
     });
+
+    scene.load.spritesheet('hero_atack1', '/assets/sprites/char/hero_atack1_sheet.png', {
+        frameWidth: 95,
+        frameHeight: 60,
+    });
 }
 
 /**
@@ -43,10 +48,10 @@ function loadJsonData(scene) {
 
     // Carrega dados do HUD
     scene.load.json('hudData', '../data/hud.json');
-    
+
     // Carrega dados do Menu (se a cena precisar)
-    scene.load.json('menuData', '../data/menu.json'); 
-    
+    scene.load.json('menuData', '../data/menu.json');
+
     // Se for carregar um arquivo JSON de configuração de mapa, ficaria aqui:
     // scene.load.json('mapConfig', '/assets/data/map_config.json');
 }
