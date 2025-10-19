@@ -1,6 +1,7 @@
 // scripts/main.js
 
 import { GameScene } from './Telas/GameScene.js';
+import { UIScene } from './Telas/UIScene.js';
 
 // --- CONFIGURAÇÃO DO JOGO ---
 const config = {
@@ -18,7 +19,7 @@ const config = {
             debug: true
         }
     },
-    scene: [GameScene] 
+    scene: [GameScene, UIScene] 
 };
 
 const game = new Phaser.Game(config);

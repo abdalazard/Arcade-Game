@@ -1,0 +1,11 @@
+{
+    "classe": "Aventureiro",
+    "initial_level": 1,
+    "initial_health": 100,
+    "initial_mana": 50,
+    "current_map": "ForestLevel1",
+    "equipment": {
+        "weapon": "Espada Curta",
+        "armor": "Couro Leve"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "title": "Aventuras na Floresta",
+    "options": [
+        {"key": "start", "text": "INICIAR JOGO"},
+        {"key": "options", "text": "OPÇÕES"},
+        {"key": "credits", "text": "CRÉDITOS"}
+    ]
+}
