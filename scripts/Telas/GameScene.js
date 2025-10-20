@@ -1,10 +1,6 @@
-import { Player } from '../Personagens/Player.js';
+import { Player } from '../Personagens/Player/Player.js'
 import { Platforms } from '../Objetos/Platforms.js';
 import { loadGameAssets } from '../Animations/AssetsLoader.js';
-// É preciso importar a UIScene e o LoadManager se você usa a estrutura de 2 fases
-// import { UIScene } from './UIScene.js'; 
-// import { loadDependentHeroAssets } from '../Utils/LoadManager.js'; 
-
 
 let heroManager;
 let platforms;
@@ -37,8 +33,6 @@ export class GameScene extends Phaser.Scene {
             this.load.start();
         });
     }
-
-    // ---
 
     create() {
         bg = this.add.image(800, 400, 'forest_level1_tiles').setDisplaySize(1600, 800);

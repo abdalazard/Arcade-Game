@@ -1,6 +1,6 @@
 // scripts/Personagens/Player.js - MOVIMENTO E AÇÕES
 
-import { InputControl } from '../Controls/InputControl.js';
+import { InputControl } from '../../Controls/InputControl.js';
 
 const HERO_SPEED = 300;
 const JUMP_FORCE = 400;

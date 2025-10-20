@@ -23,7 +23,7 @@ function loadHeroAssets(scene) {
         frameHeight: 48
     });
 
-    scene.load.spritesheet('hero_atack1', '/assets/sprites/char/hero_atack1_sheet.png', {
+    scene.load.spritesheet('hero_attack1', '/assets/sprites/char/hero_attack1_sheet.png', {
         frameWidth: 95,
         frameHeight: 60,
     });

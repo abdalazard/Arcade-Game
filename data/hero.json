@@ -17,8 +17,8 @@
     },
     "attacks": {
         "attack1": {
-            "key": "hero_atack1",
-            "path": "/assets/sprites/char/hero_atack1_sheet.png",
+            "key": "hero_attack1",
+            "path": "/assets/sprites/char/hero_attack1_sheet.png",
             "frameWidth": 95,
             "frameHeight": 55,
             "endFrame": 8
