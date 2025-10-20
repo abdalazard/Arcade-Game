@@ -119,6 +119,8 @@ export class Player {
         const isTouchingDown = this.sprite.body.touching.down;
         const velocityY = this.sprite.body.velocity.y;
         const movement = this.controls.getMovementState();
+        let targetVelocityX = 0;
+        let isMovingHorizontally = false;
 
         if (isTouchingDown) {
             this.jumpCount = 0;
@@ -159,7 +161,7 @@ export class Player {
         }
 
         // Inicia ataque
-        if (this.controls.checkAttackDown()) {
+        if (!this.isAttacking && this.controls.checkAttackDown()) {
             this.isAttacking = true;
             this.wasOnGround = isTouchingDown;
 
@@ -189,10 +191,12 @@ export class Player {
         if (movement.left) {
             this.sprite.setVelocityX(-HERO_SPEED);
             this.sprite.setFlipX(true);
+            isMovingHorizontally = true;
         }
         else if (movement.right) {
             this.sprite.setVelocityX(HERO_SPEED);
             this.sprite.setFlipX(false);
+            isMovingHorizontally = true;
         }
         else {
             this.sprite.setVelocityX(0);

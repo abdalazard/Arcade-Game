@@ -44,10 +44,6 @@ export class InputControl {
         return Phaser.Input.Keyboard.JustDown(this.cursors.right);
     }
 
-    // -------------------------------------------------------------------
-    // MÉTODOS EXISTENTES (OK)
-    // -------------------------------------------------------------------
-
     /**
      * Verifica se a tecla de ataque foi pressionada no frame atual.
      * @returns {boolean}

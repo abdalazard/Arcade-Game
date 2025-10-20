@@ -21,7 +21,7 @@
             "path": "/assets/sprites/char/hero_atack1_sheet.png",
             "frameWidth": 95,
             "frameHeight": 55,
-            "endFrame": 3
+            "endFrame": 8
         }
     }
 }

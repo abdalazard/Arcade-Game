@@ -9,17 +9,17 @@ const config = {
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
-        width: 1600, 
-        height: 750  
+        width: 1600,
+        height: 750
     },
     physics: {
         default: 'arcade',
         arcade: {
-            gravity: { y: 600 }, 
+            gravity: { y: 600 },
             debug: true
         }
     },
-    scene: [GameScene, UIScene] 
+    scene: [GameScene, UIScene]
 };
 
 const game = new Phaser.Game(config);
