@@ -1,0 +1,27 @@
+{
+    "userName": "Abdalazard",
+    "classe": "Aventureiro",
+    "initial_level": 1,
+    "initial_health": 100,
+    "initial_mana": 50,
+    "current_map": "ForestLevel1",
+    "equipment": {
+        "weapon": "Espada Curta",
+        "armor": "Couro Leve"
+    },
+    "animations": {
+        "idle": { "frameWidth": 32, "frameHeight": 48 },
+        "run": { "frameWidth": 60, "frameHeight": 48 },
+        "jump": { "frameWidth": 32, "frameHeight": 48 },
+        "fall": { "frameWidth": 32, "frameHeight": 48 }
+    },
+    "attacks": {
+        "attack1": {
+            "key": "hero_atack1",
+            "path": "/assets/sprites/char/hero_atack1_sheet.png",
+            "frameWidth": 95,
+            "frameHeight": 55,
+            "endFrame": 3
+        }
+    }
+}
