@@ -7,20 +7,20 @@
 function loadHeroAssets(scene) {
     scene.load.spritesheet('hero_idle', '/assets/sprites/char/hero_idle_sheet.png', {
         frameWidth: 32,
-        frameHeight: 48,
+        frameHeight: 43,
         endFrame: 5
     });
     scene.load.spritesheet('hero_run', '/assets/sprites/char/hero_run_sheet.png', {
         frameWidth: 60,
-        frameHeight: 48,
+        frameHeight: 43,
     });
     scene.load.spritesheet('hero_jump', '/assets/sprites/char/hero_jump_sheet.png', {
         frameWidth: 32,
-        frameHeight: 48
+        frameHeight: 43
     });
     scene.load.spritesheet('hero_fall', '/assets/sprites/char/hero_fall_sheet.png', {
         frameWidth: 32,
-        frameHeight: 48
+        frameHeight: 43
     });
 
     scene.load.spritesheet('hero_atack1', '/assets/sprites/char/hero_atack1_sheet.png', {

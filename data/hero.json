@@ -10,18 +10,18 @@
         "armor": "Couro Leve"
     },
     "animations": {
-        "idle": { "frameWidth": 32, "frameHeight": 48 },
-        "run": { "frameWidth": 60, "frameHeight": 48 },
-        "jump": { "frameWidth": 32, "frameHeight": 48 },
-        "fall": { "frameWidth": 32, "frameHeight": 48 }
+        "idle": { "frameWidth": 32, "frameHeight": 43 },
+        "run": { "frameWidth": 60, "frameHeight": 43 },
+        "jump": { "frameWidth": 32, "frameHeight": 43 },
+        "fall": { "frameWidth": 32, "frameHeight": 43 }
     },
     "attacks": {
         "attack1": {
-            "key": "hero_atack1",
+            "key": "atack1",
             "path": "/assets/sprites/char/hero_atack1_sheet.png",
             "frameWidth": 95,
-            "frameHeight": 55,
-            "endFrame": 3
+            "frameHeight": 60,
+            "endFrame": 5
         }
     }
 }

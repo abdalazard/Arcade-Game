@@ -1,10 +1,6 @@
 import { Player } from '../Personagens/Player.js';
 import { Platforms } from '../Objetos/Platforms.js';
 import { loadGameAssets } from '../Animations/AssetsLoader.js';
-// É preciso importar a UIScene e o LoadManager se você usa a estrutura de 2 fases
-// import { UIScene } from './UIScene.js'; 
-// import { loadDependentHeroAssets } from '../Utils/LoadManager.js'; 
-
 
 let heroManager;
 let platforms;
@@ -16,29 +12,12 @@ export class GameScene extends Phaser.Scene {
     }
 
     preload() {
-        // 1. Inicia o carregamento do Lote 1 (Base e JSONs)
         loadGameAssets(this);
 
-        // --- FASE 2: ORQUESTRAÇÃO DO SEGUNDO CARREGAMENTO (AJUSTE CRUCIAL AQUI) ---
-        // Usamos 'once' para o Lote 1 e 'on' para o Lote 2.
         this.load.once('complete', () => {
-            // Este bloco roda assim que o JSON é carregado
-            const heroData = this.cache.json.get('heroData');
-            const attack1Data = heroData.attacks.attack1;
 
-            // Carrega o asset de ataque com os dados do JSON
-            this.load.spritesheet(attack1Data.key, attack1Data.path, {
-                frameWidth: attack1Data.frameWidth,
-                frameHeight: attack1Data.frameHeight,
-                endFrame: attack1Data.endFrame
-            });
-
-            // Inicia o carregamento do Lote 2
-            this.load.start();
-        });
+        }, this);
     }
-
-    // ---
 
     create() {
         bg = this.add.image(800, 400, 'forest_level1_tiles').setDisplaySize(1600, 800);
@@ -51,7 +30,6 @@ export class GameScene extends Phaser.Scene {
         platforms = platformManager.createPlatforms();
 
         const heroSprite = heroManager.create(100, 850);
-        heroManager.createAnimations();
 
         this.physics.add.collider(heroSprite, platforms);
 
@@ -62,6 +40,8 @@ export class GameScene extends Phaser.Scene {
         this.scene.launch('UIScene');
 
         console.log('Cena, Herói e Plataformas criados.');
+
+        heroManager.createAnimations();
     }
 
     // ---
